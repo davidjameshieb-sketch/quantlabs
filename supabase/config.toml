@@ -203,3 +203,6 @@ verify_jwt = false
 
 [functions.mashup-render]
 verify_jwt = false
+
+[functions.mashup-reweight]
+verify_jwt = false
