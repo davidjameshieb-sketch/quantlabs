@@ -244,10 +244,11 @@ export function scorePair(a: SongLike, b: SongLike): PairScore | null {
   const harmonic = Math.max(RELATION_SCORE[dist.relation], shift.score);
   const compatibility = clamp01(0.55 * harmonic + 0.45 * tempo.score);
   // Novelty is only high when contrast AND compatibility are both high.
-  const novelty = clamp01(egContrast * Math.pow(compatibility, 1.5) * 1.15);
+  const novelty = clamp01(egContrast * Math.pow(compatibility, 1.5));
   const affinity = themeAffinity(a.themes, b.themes);
   const recog = (recognizability(a.chart_peak) + recognizability(b.chart_peak)) / 2;
-  const viralPrior = 100 * clamp01(0.35 * compatibility + 0.25 * novelty + 0.2 * affinity + 0.2 * recog);
+  // Squared blend keeps the top of the range discriminative (few pairs should sit near 100).
+  const viralPrior = 100 * Math.pow(clamp01(0.35 * compatibility + 0.25 * novelty + 0.2 * affinity + 0.2 * recog), 1.6);
   return {
     song_a: a.id,
     song_b: b.id,
