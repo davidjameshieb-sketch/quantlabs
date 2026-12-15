@@ -194,3 +194,9 @@ verify_jwt = false
 
 [functions.viral-score]
 verify_jwt = false
+
+[functions.mashup-analyze]
+verify_jwt = false
+
+[functions.mashup-validate]
+verify_jwt = false
