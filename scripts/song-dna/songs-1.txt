@@ -1,0 +1,111 @@
+# Format: @genre header, then "Artist: Title (Year) #peak; Title (Year); ..." (peak = approx. US chart peak, optional)
+@rock-and-roll
+Elvis Presley: Hound Dog (1956) #1; Heartbreak Hotel (1956) #1; Jailhouse Rock (1957) #1; Don't Be Cruel (1956) #1; All Shook Up (1957) #1; Love Me Tender (1956) #1; Can't Help Falling in Love (1961) #2; Suspicious Minds (1969) #1; Blue Suede Shoes (1956) #20; Return to Sender (1962) #2; It's Now or Never (1960) #1; A Little Less Conversation (1968); Burning Love (1972) #2; In the Ghetto (1969) #3; Always on My Mind (1972)
+Chuck Berry: Johnny B. Goode (1958) #8; Maybellene (1955) #5; Roll Over Beethoven (1956) #29; Sweet Little Sixteen (1958) #2; You Never Can Tell (1964) #14; No Particular Place to Go (1964) #10
+Little Richard: Tutti Frutti (1955) #17; Long Tall Sally (1956) #6; Good Golly, Miss Molly (1958) #10; Lucille (1957) #21
+Buddy Holly: Peggy Sue (1957) #3; That'll Be the Day (1957) #1; Everyday (1957); Rave On (1958) #37; Oh, Boy! (1957) #10
+Jerry Lee Lewis: Great Balls of Fire (1957) #2; Whole Lotta Shakin' Goin' On (1957) #3
+Bill Haley & His Comets: Rock Around the Clock (1954) #1; Shake, Rattle and Roll (1954) #7; See You Later, Alligator (1956) #6
+Fats Domino: Blueberry Hill (1956) #2; Ain't That a Shame (1955) #10; I'm Walkin' (1957) #4
+Ritchie Valens: La Bamba (1958) #22; Donna (1958) #2
+The Everly Brothers: Bye Bye Love (1957) #2; Wake Up Little Susie (1957) #1; All I Have to Do Is Dream (1958) #1; Cathy's Clown (1960) #1
+Eddie Cochran: Summertime Blues (1958) #8; C'mon Everybody (1958) #35
+Ricky Nelson: Hello Mary Lou (1961) #9; Poor Little Fool (1958) #1; Travelin' Man (1961) #1
+Del Shannon: Runaway (1961) #1
+Roy Orbison: Oh, Pretty Woman (1964) #1; Crying (1961) #2; Only the Lonely (1960) #2; In Dreams (1963) #7; You Got It (1989) #9
+Ben E. King: Stand by Me (1961) #4; Spanish Harlem (1960) #10
+The Drifters: Save the Last Dance for Me (1960) #1; Under the Boardwalk (1964) #4; Up on the Roof (1962) #5; This Magic Moment (1960) #16
+Dion: Runaround Sue (1961) #1; The Wanderer (1961) #2
+Chubby Checker: The Twist (1960) #1; Let's Twist Again (1961) #8; Pony Time (1961) #1
+The Platters: Only You (1955) #5; The Great Pretender (1955) #1; Smoke Gets in Your Eyes (1958) #1
+The Penguins: Earth Angel (1954) #8
+The Chordettes: Mr. Sandman (1954) #1; Lollipop (1958) #2
+Bobby Darin: Splish Splash (1958) #3; Beyond the Sea (1959) #6; Mack the Knife (1959) #1; Dream Lover (1959) #2
+Paul Anka: Diana (1957) #2; Put Your Head on My Shoulder (1959) #2; Lonely Boy (1959) #1
+Neil Sedaka: Breaking Up Is Hard to Do (1962) #1; Calendar Girl (1960) #4; Oh! Carol (1959) #9
+Danny & the Juniors: At the Hop (1957) #1
+The Coasters: Yakety Yak (1958) #1; Charlie Brown (1959) #2; Poison Ivy (1959) #7
+Gene Vincent: Be-Bop-A-Lula (1956) #7
+Carl Perkins: Matchbox (1957)
+Bo Diddley: Bo Diddley (1955); Who Do You Love? (1956)
+Sam Cooke: You Send Me (1957) #1; Wonderful World (1960) #12; Twistin' the Night Away (1962) #9; A Change Is Gonna Come (1964) #31; Bring It On Home to Me (1962) #13; Chain Gang (1960) #2; Cupid (1961) #17
+The Shirelles: Will You Love Me Tomorrow (1960) #1; Soldier Boy (1962) #1; Mama Said (1961) #4
+The Ronettes: Be My Baby (1963) #2; Walking in the Rain (1964) #23
+The Crystals: Then He Kissed Me (1963) #6; Da Doo Ron Ron (1963) #3
+The Chiffons: He's So Fine (1963) #1; One Fine Day (1963) #5
+The Shangri-Las: Leader of the Pack (1964) #1
+Lesley Gore: It's My Party (1963) #1; You Don't Own Me (1963) #2
+Little Eva: The Loco-Motion (1962) #1
+The Kingsmen: Louie Louie (1963) #2
+The Isley Brothers: Shout (1959) #47; Twist and Shout (1962) #17
+The Righteous Brothers: You've Lost That Lovin' Feelin' (1964) #1; Unchained Melody (1965) #4
+The Beach Boys: Surfin' U.S.A. (1963) #3; I Get Around (1964) #1; Good Vibrations (1966) #1; Wouldn't It Be Nice (1966) #8; California Girls (1965) #3; Help Me, Rhonda (1965) #1; Fun, Fun, Fun (1964) #5; God Only Knows (1966) #39; Barbara Ann (1965) #2; Kokomo (1988) #1; Surfer Girl (1963) #7; Sloop John B (1966) #3
+Jan and Dean: Surf City (1963) #1
+The Four Seasons: Sherry (1962) #1; Big Girls Don't Cry (1962) #1; Walk Like a Man (1963) #1; December, 1963 (Oh, What a Night) (1975) #1; Rag Doll (1964) #1
+Frankie Valli: Can't Take My Eyes Off You (1967) #2; Grease (1978) #1
+@motown
+The Supremes: Where Did Our Love Go (1964) #1; Baby Love (1964) #1; Stop! In the Name of Love (1965) #1; You Can't Hurry Love (1966) #1; You Keep Me Hangin' On (1966) #1; Come See About Me (1964) #1; I Hear a Symphony (1965) #1; Someday We'll Be Together (1969) #1; Love Child (1968) #1; The Happening (1967) #1
+The Temptations: My Girl (1964) #1; Ain't Too Proud to Beg (1966) #13; Papa Was a Rollin' Stone (1972) #1; Just My Imagination (1971) #1; Get Ready (1966) #29; I Can't Get Next to You (1969) #1; The Way You Do the Things You Do (1964) #11
+Marvin Gaye: I Heard It Through the Grapevine (1968) #1; What's Going On (1971) #2; Let's Get It On (1973) #1; Sexual Healing (1982) #3; How Sweet It Is (1964) #6; Mercy Mercy Me (1971) #4; Got to Give It Up (1977) #1
+Marvin Gaye & Tammi Terrell: Ain't No Mountain High Enough (1967) #19; Ain't Nothing Like the Real Thing (1968) #8; You're All I Need to Get By (1968) #7
+Stevie Wonder: Superstition (1972) #1; Sir Duke (1976) #1; I Wish (1976) #1; Signed, Sealed, Delivered I'm Yours (1970) #3; Isn't She Lovely (1976); Higher Ground (1973) #4; You Are the Sunshine of My Life (1973) #1; Living for the City (1973) #8; Uptight (1965) #3; My Cherie Amour (1969) #4; I Just Called to Say I Love You (1984) #1; Part-Time Lover (1985) #1; For Once in My Life (1968) #2; Fingertips (1963) #1; Master Blaster (1980) #5; Boogie On Reggae Woman (1974) #3
+The Four Tops: Reach Out I'll Be There (1966) #1; I Can't Help Myself (Sugar Pie Honey Bunch) (1965) #1; Standing in the Shadows of Love (1966) #6; Bernadette (1967) #4
+Smokey Robinson & the Miracles: The Tracks of My Tears (1965) #16; The Tears of a Clown (1970) #1; Shop Around (1960) #2; I Second That Emotion (1967) #4; Ooo Baby Baby (1965) #16; You've Really Got a Hold on Me (1962) #8
+Martha and the Vandellas: Dancing in the Street (1964) #2; Heat Wave (1963) #4; Nowhere to Run (1965) #8; Jimmy Mack (1967) #10
+The Jackson 5: I Want You Back (1969) #1; ABC (1970) #1; I'll Be There (1970) #1; The Love You Save (1970) #1; Never Can Say Goodbye (1971) #2; Dancing Machine (1974) #2
+The Marvelettes: Please Mr. Postman (1961) #1; Don't Mess with Bill (1966) #7
+Mary Wells: My Guy (1964) #1
+Edwin Starr: War (1970) #1; 25 Miles (1969) #6
+Jr. Walker & the All Stars: Shotgun (1965) #4
+Gladys Knight & the Pips: Midnight Train to Georgia (1973) #1; I Heard It Through the Grapevine (1967) #2; Neither One of Us (1973) #2
+Diana Ross: Ain't No Mountain High Enough (1970) #1; Upside Down (1980) #1; I'm Coming Out (1980) #5; Touch Me in the Morning (1973) #1; Theme from Mahogany (1975) #1; Love Hangover (1976) #1; Chain Reaction (1985); Endless Love (1981) #1
+Lionel Richie: All Night Long (All Night) (1983) #1; Hello (1984) #1; Say You, Say Me (1985) #1; Dancing on the Ceiling (1986) #2; Truly (1982) #1; Stuck on You (1984) #3; Running with the Night (1983) #7
+Commodores: Easy (1977) #4; Brick House (1977) #5; Three Times a Lady (1978) #1; Still (1979) #1; Nightshift (1985) #3; Sail On (1979) #4
+Rick James: Super Freak (1981) #16; Give It to Me Baby (1981) #40
+@soul
+Aretha Franklin: Respect (1967) #1; (You Make Me Feel Like) A Natural Woman (1967) #8; Chain of Fools (1967) #2; Think (1968) #7; I Say a Little Prayer (1968) #10; Freeway of Love (1985) #3; Until You Come Back to Me (1973) #3; Day Dreaming (1972) #5; Rock Steady (1971) #9; I Never Loved a Man (1967) #9
+Otis Redding: (Sittin' On) The Dock of the Bay (1968) #1; Try a Little Tenderness (1966) #25; I've Been Loving You Too Long (1965) #21; These Arms of Mine (1962); Respect (1965) #35
+Ray Charles: What'd I Say (1959) #6; Hit the Road Jack (1961) #1; Georgia on My Mind (1960) #1; I Can't Stop Loving You (1962) #1; I Got a Woman (1954); Unchain My Heart (1961) #9
+James Brown: I Got You (I Feel Good) (1965) #3; Papa's Got a Brand New Bag (1965) #8; Get Up (I Feel Like Being a) Sex Machine (1970) #15; It's a Man's Man's Man's World (1966) #8; Say It Loud – I'm Black and I'm Proud (1968) #10; Living in America (1985) #4; Super Bad (1970) #13; Get on the Good Foot (1972) #18; Cold Sweat (1967) #7; The Payback (1974) #26
+Wilson Pickett: In the Midnight Hour (1965) #21; Mustang Sally (1966) #23; Land of 1000 Dances (1966) #6
+Sam & Dave: Soul Man (1967) #2; Hold On, I'm Comin' (1966) #21
+Percy Sledge: When a Man Loves a Woman (1966) #1
+Etta James: At Last (1960) #47; I'd Rather Go Blind (1967); Something's Got a Hold on Me (1962) #37
+Bill Withers: Ain't No Sunshine (1971) #3; Lean on Me (1972) #1; Lovely Day (1977) #30; Use Me (1972) #2; Just the Two of Us (1980) #2; Grandma's Hands (1971) #42
+Al Green: Let's Stay Together (1971) #1; Tired of Being Alone (1971) #11; I'm Still in Love with You (1972) #3; Love and Happiness (1972); Take Me to the River (1974); Here I Am (Come and Take Me) (1973) #10
+Curtis Mayfield: Move On Up (1970); Superfly (1972) #8; Freddie's Dead (1972) #4
+The Impressions: People Get Ready (1965) #14
+Isaac Hayes: Theme from Shaft (1971) #1
+Booker T. & the M.G.'s: Green Onions (1962) #3
+Marvin Gaye & Kim Weston: It Takes Two (1966) #14
+Ike & Tina Turner: Proud Mary (1971) #4; River Deep – Mountain High (1966) #88
+The Delfonics: La-La (Means I Love You) (1968) #4
+The Chi-Lites: Oh Girl (1972) #1; Have You Seen Her (1971) #3
+The Spinners: I'll Be Around (1972) #3; Could It Be I'm Falling in Love (1972) #4; The Rubberband Man (1976) #2; Then Came You (1974) #1
+The O'Jays: Love Train (1972) #1; For the Love of Money (1973) #9; Back Stabbers (1972) #3; Use ta Be My Girl (1978) #4
+Harold Melvin & the Blue Notes: If You Don't Know Me by Now (1972) #3; Wake Up Everybody (1975) #12
+The Stylistics: You Make Me Feel Brand New (1974) #2; Betcha by Golly, Wow (1972) #3; People Make the World Go Round (1971)
+Barry White: Can't Get Enough of Your Love, Babe (1974) #1; You're the First, the Last, My Everything (1974) #2; Never, Never Gonna Give You Up (1973) #7; Let the Music Play (1975)
+Roberta Flack: Killing Me Softly with His Song (1973) #1; The First Time Ever I Saw Your Face (1972) #1; Feel Like Makin' Love (1974) #1
+Donny Hathaway: A Song for You (1971); The Ghetto (1970); This Christmas (1970)
+Minnie Riperton: Lovin' You (1975) #1
+The Staple Singers: I'll Take You There (1972) #1; Respect Yourself (1971) #12; Let's Do It Again (1975) #1
+Betty Wright: Clean Up Woman (1971) #6
+Billy Paul: Me and Mrs. Jones (1972) #1
+Lou Rawls: You'll Never Find Another Love Like Mine (1976) #2
+Teddy Pendergrass: Close the Door (1978) #25; Turn Off the Lights (1979) #48
+Jackie Wilson: (Your Love Keeps Lifting Me) Higher and Higher (1967) #6; Lonely Teardrops (1958) #7; Reet Petite (1957)
+Solomon Burke: Cry to Me (1962) #44; Everybody Needs Somebody to Love (1964) #58
+Nina Simone: Feeling Good (1965); My Baby Just Cares for Me (1958); I Put a Spell on You (1965); Sinnerman (1965); Ain't Got No, I Got Life (1968)
+Dusty Springfield: Son of a Preacher Man (1968) #10; I Only Want to Be with You (1963) #12; Wishin' and Hopin' (1964) #6; You Don't Have to Say You Love Me (1966) #4
+Amy Winehouse: Rehab (2006) #9; Back to Black (2006); Valerie (2007); You Know I'm No Good (2007) #77; Tears Dry on Their Own (2007); Love Is a Losing Game (2007)
+Adele: Rolling in the Deep (2010) #1; Someone Like You (2011) #1; Hello (2015) #1; Set Fire to the Rain (2011) #1; Skyfall (2012) #8; Chasing Pavements (2008) #21; Send My Love (To Your New Lover) (2016) #8; When We Were Young (2016) #14; Easy on Me (2021) #1; Rumour Has It (2011) #16; Make You Feel My Love (2008); Water Under the Bridge (2016) #26; Oh My God (2021); Hometown Glory (2007)
+Leon Bridges: Coming Home (2015); River (2015)
+Sharon Jones & the Dap-Kings: 100 Days, 100 Nights (2007)
+Mark Ronson: Uptown Funk (2014) #1; Valerie (2007); Nothing Breaks Like a Heart (2018)
+Duffy: Mercy (2008) #27
+Raphael Saadiq: Stone Rollin' (2011)
+Anderson .Paak: Come Down (2016); Am I Wrong (2015)
+Silk Sonic: Leave the Door Open (2021) #1; Smokin out the Window (2021) #5
+John Legend: All of Me (2013) #1; Ordinary People (2005) #24; Green Light (2008) #24; Love Me Now (2016) #23; Tonight (Best You Ever Had) (2012)
+Alicia Keys: Fallin' (2001) #1; No One (2007) #1; If I Ain't Got You (2004) #4; Girl on Fire (2012) #11; Empire State of Mind (Part II) (2009) #55; You Don't Know My Name (2003) #3; Superwoman (2008) #82; Karma (2004) #20; Like You'll Never See Me Again (2007) #12

@@ -14,6 +14,248 @@ export type Database = {
   }
   public: {
     Tables: {
+      pair_scores: {
+        Row: {
+          camelot_relation: string
+          compatibility: number
+          computed_at: string
+          era_gap: number
+          era_genre_contrast: number
+          genre_contrast: number
+          harmonic_distance: number
+          harmonic_score: number
+          novelty: number
+          pitch_shift_semitones: number
+          song_a: number
+          song_b: number
+          stretch_pct: number
+          tempo_ratio: string
+          tempo_score: number
+          theme_overlap: number
+          viral_prior: number
+        }
+        Insert: {
+          camelot_relation: string
+          compatibility: number
+          computed_at?: string
+          era_gap: number
+          era_genre_contrast: number
+          genre_contrast: number
+          harmonic_distance: number
+          harmonic_score: number
+          novelty: number
+          pitch_shift_semitones: number
+          song_a: number
+          song_b: number
+          stretch_pct: number
+          tempo_ratio: string
+          tempo_score: number
+          theme_overlap: number
+          viral_prior: number
+        }
+        Update: {
+          camelot_relation?: string
+          compatibility?: number
+          computed_at?: string
+          era_gap?: number
+          era_genre_contrast?: number
+          genre_contrast?: number
+          harmonic_distance?: number
+          harmonic_score?: number
+          novelty?: number
+          pitch_shift_semitones?: number
+          song_a?: number
+          song_b?: number
+          stretch_pct?: number
+          tempo_ratio?: string
+          tempo_score?: number
+          theme_overlap?: number
+          viral_prior?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pair_scores_song_a_fkey"
+            columns: ["song_a"]
+            isOneToOne: false
+            referencedRelation: "song_dna"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pair_scores_song_b_fkey"
+            columns: ["song_b"]
+            isOneToOne: false
+            referencedRelation: "song_dna"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      render_events: {
+        Row: {
+          created_at: string
+          event_type: string
+          factors: Json
+          fingerprints: string[]
+          id: string
+          metadata: Json
+          render_id: string | null
+          roles: Json
+          song_ids: number[]
+          viral_score: number | null
+          weights_version: number | null
+        }
+        Insert: {
+          created_at?: string
+          event_type: string
+          factors?: Json
+          fingerprints?: string[]
+          id?: string
+          metadata?: Json
+          render_id?: string | null
+          roles?: Json
+          song_ids?: number[]
+          viral_score?: number | null
+          weights_version?: number | null
+        }
+        Update: {
+          created_at?: string
+          event_type?: string
+          factors?: Json
+          fingerprints?: string[]
+          id?: string
+          metadata?: Json
+          render_id?: string | null
+          roles?: Json
+          song_ids?: number[]
+          viral_score?: number | null
+          weights_version?: number | null
+        }
+        Relationships: []
+      }
+      song_dna: {
+        Row: {
+          artist: string
+          bpm: number
+          camelot: string
+          chart_peak: number | null
+          created_at: string
+          decade: number | null
+          energy: number
+          genre: string
+          hook_offset_s: number | null
+          id: number
+          metadata_source: string
+          musical_key: string
+          themes: string[]
+          title: string
+          updated_at: string
+          year: number
+        }
+        Insert: {
+          artist: string
+          bpm: number
+          camelot: string
+          chart_peak?: number | null
+          created_at?: string
+          decade?: number | null
+          energy?: number
+          genre: string
+          hook_offset_s?: number | null
+          id?: number
+          metadata_source?: string
+          musical_key: string
+          themes?: string[]
+          title: string
+          updated_at?: string
+          year: number
+        }
+        Update: {
+          artist?: string
+          bpm?: number
+          camelot?: string
+          chart_peak?: number | null
+          created_at?: string
+          decade?: number | null
+          energy?: number
+          genre?: string
+          hook_offset_s?: number | null
+          id?: number
+          metadata_source?: string
+          musical_key?: string
+          themes?: string[]
+          title?: string
+          updated_at?: string
+          year?: number
+        }
+        Relationships: []
+      }
+      track_analysis: {
+        Row: {
+          backend: string
+          backend_version: string | null
+          beat_grid: Json
+          bpm: number | null
+          bpm_confidence: number | null
+          camelot: string | null
+          created_at: string
+          descriptors: Json
+          duration_s: number | null
+          fingerprint: string
+          fingerprint_method: string
+          key_confidence: number | null
+          musical_key: string | null
+          song_id: number | null
+          stems: Json
+          structure: Json
+          updated_at: string
+        }
+        Insert: {
+          backend: string
+          backend_version?: string | null
+          beat_grid?: Json
+          bpm?: number | null
+          bpm_confidence?: number | null
+          camelot?: string | null
+          created_at?: string
+          descriptors?: Json
+          duration_s?: number | null
+          fingerprint: string
+          fingerprint_method?: string
+          key_confidence?: number | null
+          musical_key?: string | null
+          song_id?: number | null
+          stems?: Json
+          structure?: Json
+          updated_at?: string
+        }
+        Update: {
+          backend?: string
+          backend_version?: string | null
+          beat_grid?: Json
+          bpm?: number | null
+          bpm_confidence?: number | null
+          camelot?: string | null
+          created_at?: string
+          descriptors?: Json
+          duration_s?: number | null
+          fingerprint?: string
+          fingerprint_method?: string
+          key_confidence?: number | null
+          musical_key?: string | null
+          song_id?: number | null
+          stems?: Json
+          structure?: Json
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "track_analysis_song_id_fkey"
+            columns: ["song_id"]
+            isOneToOne: false
+            referencedRelation: "song_dna"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       agent_configs: {
         Row: {
           agent_id: string
