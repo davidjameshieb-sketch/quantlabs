@@ -172,9 +172,12 @@ export function buildPlan(tracks: PlanTrack[], pins: Pin[] = []): RenderPlan {
     }
   });
 
-  // 30s clip: start 4 bars before the first chorus/drop (the hook moment), snapped to a section start.
+  // 30s clip: start 4 bars before the first chorus/drop where another track joins the bed (the mashup moment).
   const bar = (60 / bed.bpm) * 4;
-  const hookSec = sections.find((s) => s.label === "chorus" || s.label === "drop") ?? sections[Math.min(1, sections.length - 1)];
+  const isHook = (s: Section) => s.label === "chorus" || s.label === "drop";
+  const hookSec = sections.find((s, i) => isHook(s) && active[i].some((t) => t !== homeIdx))
+    ?? sections.find((_, i) => active[i].some((t) => t !== homeIdx))
+    ?? sections.find(isHook) ?? sections[Math.min(1, sections.length - 1)];
   const clipStart = Math.max(0, Math.min(duration - 30, hookSec.start - 4 * bar));
 
   return {
