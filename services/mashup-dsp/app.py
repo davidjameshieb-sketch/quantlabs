@@ -101,5 +101,9 @@ async def render(body: dict, authorization: str | None = Header(default=None)) -
             raise HTTPException(500, f"render failed: {e}") from e
         finally:
             RENDER_SLOTS.release()
-    threading.Thread(target=render_and_callback, args=(body,), daemon=True).start()
+    try:
+        threading.Thread(target=render_and_callback, args=(body,), daemon=True).start()
+    except Exception:
+        RENDER_SLOTS.release()
+        raise
     return {"status": "accepted", "backend": "librosa+rubberband"}
