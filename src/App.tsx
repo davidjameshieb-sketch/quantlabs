@@ -11,6 +11,7 @@ import KalshiSports from "./pages/KalshiSports";
 import UniversalAlpha from "./pages/UniversalAlpha";
 import CommandCenter from "./pages/CommandCenter";
 import PennyStocks from "./pages/PennyStocks";
+import MashupEngine from "./pages/MashupEngine";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -30,6 +31,7 @@ const App = () => (
           <Route path="/alpha" element={<UniversalAlpha />} />
           <Route path="/command" element={<CommandCenter />} />
           <Route path="/pennies" element={<PennyStocks />} />
+          <Route path="/mashup" element={<MashupEngine />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
