@@ -6,7 +6,8 @@
 // ═══════════════════════════════════════════════════════════════
 import { corsHeaders, errorResponse, HttpError, json, readBody, serviceClient } from "../_shared/mashup/http.ts";
 import { loadSongs, songSummary, type SongRow } from "../_shared/mashup/catalog.ts";
-import { loadAnalyses, profileFromAnalysis } from "../_shared/mashup/analysis.ts";
+import { loadAnalyses, profileFromAnalysis, type AnalysisRow } from "../_shared/mashup/analysis.ts";
+import { ALL_ROLES, assignRoles, type Role } from "../_shared/mashup/render-plan.ts";
 import { profileFromSong, type TrackProfile } from "../_shared/mashup/viral.ts";
 import { checkTrack, type TrackCheck } from "../_shared/mashup/feasibility.ts";
 import { clamp01, eraContrast, genreContrast, round, themeOverlap } from "../_shared/mashup/music.ts";
@@ -79,6 +80,15 @@ Deno.serve(async (req) => {
     });
 
     let home = Number.isInteger(body.home_index) ? Number(body.home_index) : refs.findIndex((r) => r.role === "harmonic_bed");
+    if ((home < 0 || home >= profiles.length) && refs.every((r) => r.fingerprint && analyses.has(r.fingerprint))) {
+      // Same auto-assignment as mashup-render, so validate and render agree on the bed.
+      try {
+        home = assignRoles(refs.map((r, index) => ({
+          index, profile: profiles[index], analysis: analyses.get(r.fingerprint as string) as AnalysisRow,
+          role: r.role && (ALL_ROLES as readonly string[]).includes(r.role) ? (r.role as Role) : undefined,
+        }))).indexOf("harmonic_bed");
+      } catch { home = -1; }
+    }
     if (home < 0 || home >= profiles.length) home = 0;
 
     const checks = evaluate(profiles, home);

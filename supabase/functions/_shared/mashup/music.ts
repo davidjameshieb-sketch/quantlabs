@@ -129,7 +129,7 @@ export function tempoMatch(homeBpm: number, moverBpm: number): TempoMatch {
   for (const r of TEMPO_RATIOS) {
     const stretchPct = (homeBpm / (moverBpm * r.factor) - 1) * 100;
     const score = clamp01(1 - Math.abs(stretchPct) / MAX_COMFORT_STRETCH_PCT - r.penalty);
-    if (!best || score > best.score) {
+    if (!best || score > best.score || (score === best.score && Math.abs(stretchPct) < Math.abs(best.stretchPct))) {
       best = { ratio: r.ratio, factor: r.factor, stretchPct: round(stretchPct, 2), score: round(score, 3) };
     }
   }

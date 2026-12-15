@@ -49,13 +49,17 @@ export function assignRoles(tracks: PlanTrack[]): Role[] {
     if (roles.filter((r) => r === core).length > 1) throw new Error(`Only one track can be ${core}`);
   }
   const free = () => tracks.filter((t) => roles[t.index] == null);
-  const pick = (core: Role, score: (t: PlanTrack) => number) => {
+  const isContributor = (r: Role | null) => r != null && (CONTRIBUTOR_ROLES as readonly string[]).includes(r);
+  const pick = (core: Role, score: (t: PlanTrack) => number, required = false) => {
     if (roles.includes(core)) return;
-    const c = free().sort((a, b) => score(b) - score(a))[0];
+    // Overrides can use up every free track; then a required core role takes the best contributor.
+    const pool = free().length ? free() : required ? tracks.filter((t) => isContributor(roles[t.index])) : [];
+    const c = pool.sort((a, b) => score(b) - score(a))[0];
     if (c) roles[c.index] = core;
+    else if (required) throw new Error(`No track available for ${core}; change one override`);
   };
-  pick("harmonic_bed", (t) => (d(t.analysis).harmonic_ratio ?? 0.5) * (t.analysis.key_confidence ?? 0.5) + 0.1 * (t.analysis.bpm_confidence ?? 0.5));
-  pick("lead_vocal", (t) => (d(t.analysis).vocal_ratio ?? 0.3) * (0.5 + recognizability(t.profile.chart_peak)));
+  pick("harmonic_bed", (t) => (d(t.analysis).harmonic_ratio ?? 0.5) * (t.analysis.key_confidence ?? 0.5) + 0.1 * (t.analysis.bpm_confidence ?? 0.5), true);
+  pick("lead_vocal", (t) => (d(t.analysis).vocal_ratio ?? 0.3) * (0.5 + recognizability(t.profile.chart_peak)), true);
   if (tracks.length >= 3) pick("drum_foundation", (t) => (d(t.analysis).percussive_ratio ?? 0.3) * (t.analysis.bpm_confidence ?? 0.5));
   for (const t of free()) {
     const labels = t.profile.sections.map((s) => s.label);
@@ -72,13 +76,15 @@ export function assignRoles(tracks: PlanTrack[]): Role[] {
 }
 
 /** Picks the mover's source section to play under a given bed section (same label, cycling). */
-function sourceFor(label: Section["label"], src: Section[], occurrence: number): Section | null {
+function sourceFor(label: Section["label"], src: Section[], occurrence: number, relPos: number): Section | null {
   const wanted = label === "drop" ? ["drop", "chorus"] : label === "prechorus" ? ["prechorus", "verse"] : label === "breakdown" ? ["bridge", "breakdown", "verse"] : [label, label === "bridge" ? "verse" : "chorus"];
   for (const w of wanted) {
     const m = src.filter((s) => s.label === w);
     if (m.length) return m[occurrence % m.length];
   }
-  return null;
+  if (!src.length) return null;
+  const total = src.at(-1)?.end || 1;
+  return src.reduce((best, s) => (Math.abs(s.start / total - relPos) < Math.abs(best.start / total - relPos) ? s : best), src[0]);
 }
 
 export function buildPlan(tracks: PlanTrack[], pins: Pin[] = []): RenderPlan {
@@ -130,10 +136,12 @@ export function buildPlan(tracks: PlanTrack[], pins: Pin[] = []): RenderPlan {
   const occ = new Map<string, number>();
   const place = (ti: number, si: number, stems: Stem[]) => {
     const s = sections[si];
-    const src = ti === homeIdx ? s : sourceFor(s.label, tracks[ti].profile.sections, occ.get(`${ti}:${s.label}`) ?? 0);
+    const src = ti === homeIdx ? s : sourceFor(s.label, tracks[ti].profile.sections, occ.get(`${ti}:${s.label}`) ?? 0, s.start / duration);
     occ.set(`${ti}:${s.label}`, (occ.get(`${ti}:${s.label}`) ?? 0) + 1);
     if (!src) return;
-    schedule.push({ track: ti, stems, start_s: s.start, end_s: s.end, source_start_s: src.start, fade_s: 0.04 });
+    // Source time plays back at stretch_ratio, so the section lasts (end - start) / rate on the home timeline.
+    const end = Math.min(s.end, s.start + (src.end - src.start) / specTracks[ti].stretch_ratio);
+    schedule.push({ track: ti, stems, start_s: s.start, end_s: round(end, 3), source_start_s: src.start, fade_s: 0.04 });
     if (!active[si].includes(ti)) active[si].push(ti);
   };
   const pinned = new Set(pins.map((p) => `${p.track}:${p.section}`));
