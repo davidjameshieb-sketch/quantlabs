@@ -703,6 +703,8 @@ export default function CommandCenter() {
         <span className="text-[hsl(var(--nexus-border))]">|</span>
         <a href="/sports" className="font-mono text-[10px] text-[hsl(var(--nexus-text-muted))] hover:text-purple-400 transition-colors">📊 SPORTS</a>
         <span className="text-[hsl(var(--nexus-border))]">|</span>
+        <a href="/mashup" className="font-mono text-[10px] text-[hsl(var(--nexus-text-muted))] hover:text-pink-400 transition-colors">🎛 MASHUP</a>
+        <span className="text-[hsl(var(--nexus-border))]">|</span>
         <a href="/" className="font-mono text-[10px] text-[hsl(var(--nexus-text-muted))] hover:text-amber-400 transition-colors">🏠 HOME</a>
       </div>
     </div>

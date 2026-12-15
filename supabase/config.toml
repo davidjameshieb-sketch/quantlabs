@@ -185,3 +185,24 @@ verify_jwt = false
 
 [functions.kalshi-edge-scan]
 verify_jwt = false
+
+[functions.matrix-build]
+verify_jwt = false
+
+[functions.matrix-query]
+verify_jwt = false
+
+[functions.viral-score]
+verify_jwt = false
+
+[functions.mashup-analyze]
+verify_jwt = false
+
+[functions.mashup-validate]
+verify_jwt = false
+
+[functions.mashup-render]
+verify_jwt = false
+
+[functions.mashup-reweight]
+verify_jwt = false
