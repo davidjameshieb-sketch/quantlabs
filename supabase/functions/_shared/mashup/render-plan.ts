@@ -50,8 +50,8 @@ export function assignRoles(tracks: PlanTrack[]): Role[] {
   }
   const free = () => tracks.filter((t) => roles[t.index] == null);
   const isContributor = (r: Role | null) => r != null && (CONTRIBUTOR_ROLES as readonly string[]).includes(r);
-  // Overrides can use up every free track; then bed/lead take the best contributor-role track.
-  // Only the bed is mandatory: without a lead vocal the mix renders instrumental.
+  // Overrides can use up every free track; then the bed (mandatory) takes the best contributor-role track.
+  // Lead vocal never overrides a user choice: without one the mix renders instrumental.
   const pick = (core: Role, score: (t: PlanTrack) => number, steal = false, required = false) => {
     if (roles.includes(core)) return;
     const pool = free().length ? free() : steal ? tracks.filter((t) => isContributor(roles[t.index])) : [];
@@ -60,7 +60,7 @@ export function assignRoles(tracks: PlanTrack[]): Role[] {
     else if (required) throw new Error(`No track available for ${core}; change one override`);
   };
   pick("harmonic_bed", (t) => (d(t.analysis).harmonic_ratio ?? 0.5) * (t.analysis.key_confidence ?? 0.5) + 0.1 * (t.analysis.bpm_confidence ?? 0.5), true, true);
-  pick("lead_vocal", (t) => (d(t.analysis).vocal_ratio ?? 0.3) * (0.5 + recognizability(t.profile.chart_peak)), true);
+  pick("lead_vocal", (t) => (d(t.analysis).vocal_ratio ?? 0.3) * (0.5 + recognizability(t.profile.chart_peak)));
   if (tracks.length >= 3) pick("drum_foundation", (t) => (d(t.analysis).percussive_ratio ?? 0.3) * (t.analysis.bpm_confidence ?? 0.5));
   for (const t of free()) {
     const labels = t.profile.sections.map((s) => s.label);
