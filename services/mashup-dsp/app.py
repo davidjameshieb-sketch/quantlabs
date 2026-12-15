@@ -20,11 +20,17 @@ from render import render_job
 
 VERSION = "mashup-dsp-0.1.0"
 TOKEN = os.environ.get("MASHUP_DSP_TOKEN")
+ALLOW_ANON = os.environ.get("MASHUP_DSP_ALLOW_ANON") == "1"  # local development only
+RENDER_SLOTS = threading.BoundedSemaphore(int(os.environ.get("MASHUP_DSP_MAX_RENDERS", "2")))
 app = FastAPI(title="mashup-dsp", version=VERSION)
 
 
 def auth(authorization: str | None) -> None:
-    if TOKEN and authorization != f"Bearer {TOKEN}":
+    if not TOKEN:
+        if ALLOW_ANON:
+            return
+        raise HTTPException(503, "MASHUP_DSP_TOKEN not configured")
+    if authorization != f"Bearer {TOKEN}":
         raise HTTPException(401, "bad token")
 
 
@@ -76,6 +82,8 @@ def render_and_callback(job: dict) -> None:
     except Exception as e:  # noqa: BLE001 — report any failure to the orchestrator
         traceback.print_exc()
         payload = {"status": "failed", "error": str(e)[:500]}
+    finally:
+        RENDER_SLOTS.release()
     if cb:
         httpx.post(cb["url"], json={"action": "callback", "render_id": job["render_id"], "token": cb["token"], **payload}, timeout=30)
 
@@ -83,11 +91,15 @@ def render_and_callback(job: dict) -> None:
 @app.post("/render")
 async def render(body: dict, authorization: str | None = Header(default=None)) -> dict:
     auth(authorization)
+    if not RENDER_SLOTS.acquire(blocking=False):
+        raise HTTPException(429, "render capacity reached, retry shortly")
     if body.get("wait", True):
         try:
             return await run_in_threadpool(run_render, body)
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
             raise HTTPException(500, f"render failed: {e}") from e
+        finally:
+            RENDER_SLOTS.release()
     threading.Thread(target=render_and_callback, args=(body,), daemon=True).start()
     return {"status": "accepted", "backend": "librosa+rubberband"}
