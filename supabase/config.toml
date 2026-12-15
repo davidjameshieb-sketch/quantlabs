@@ -200,3 +200,6 @@ verify_jwt = false
 
 [functions.mashup-validate]
 verify_jwt = false
+
+[functions.mashup-render]
+verify_jwt = false

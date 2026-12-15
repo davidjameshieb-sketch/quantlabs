@@ -48,7 +48,7 @@ def stretch_shift(x: np.ndarray, rate: float, semitones: float, workdir: str, ta
     src, dst = os.path.join(workdir, f"{tag}_in.wav"), os.path.join(workdir, f"{tag}_out.wav")
     sf.write(src, x, SR)
     # rubberband -t is a TIME ratio (duration multiplier) = 1 / playback rate.
-    subprocess.run(["rubberband", "-q", "-3", "-t", f"{1 / rate:.6f}", "-p", f"{semitones:.3f}", src, dst], check=True, capture_output=True)
+    subprocess.run(["rubberband", "-q", "-t", f"{1 / rate:.6f}", "-p", f"{semitones:.3f}", src, dst], check=True, capture_output=True)
     return sf.read(dst)[0].astype(np.float32)
 
 
@@ -154,14 +154,15 @@ def render_job(job: dict, inputs: dict[int, str], out_path: str) -> dict:
             mix += bus
 
     meter = pyln.Meter(SR)
-    loud = meter.integrated_loudness(mix) if np.abs(mix).max() > 0 else -70.0
     target = float(job.get("target_lufs", -14))
-    if np.isfinite(loud) and loud > -70:
-        mix = pyln.normalize.loudness(mix, loud, target)
-    peak = np.abs(mix).max()
     ceiling = 10 ** (-1 / 20)  # -1 dBFS safety ceiling (soft limiter)
-    if peak > ceiling:
-        mix = np.tanh(mix / ceiling) * ceiling
+    for _ in range(3):  # gain → limit, repeated so limiting doesn't leave us under target
+        loud = meter.integrated_loudness(mix) if np.abs(mix).max() > 0 else -70.0
+        if not np.isfinite(loud) or loud <= -70 or abs(loud - target) < 0.2:
+            break
+        mix = mix * 10 ** ((target - loud) / 20)
+        if np.abs(mix).max() > ceiling:
+            mix = np.tanh(mix / ceiling) * ceiling
     measured = meter.integrated_loudness(mix) if np.abs(mix).max() > 0 else -70.0
 
     wav = out_path + ".wav"
