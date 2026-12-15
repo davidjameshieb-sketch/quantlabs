@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { AlertTriangle, CheckCircle2, Download, Loader2, Music2, Share2, Upload, Wand2, X } from "lucide-react";
@@ -81,6 +81,9 @@ export default function MashupEngine() {
 
   const viral = useQuery({ queryKey: ["mashup-viral", scoreRefs], queryFn: () => scoring.viral(scoreRefs), enabled: scoreRefs.length >= 2 });
   const validation = useMutation({ mutationFn: () => scoring.validate(scoreRefs) });
+  const scoreKey = JSON.stringify(scoreRefs);
+  const resetValidation = validation.reset;
+  useEffect(() => resetValidation(), [scoreKey, resetValidation]);
   const plan = useQuery({ queryKey: ["mashup-plan", trackRefs, pins], queryFn: () => render.plan(trackRefs, pins), enabled: trackRefs.length >= 2, retry: false });
 
   const clip = useMutation({
