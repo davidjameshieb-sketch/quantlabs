@@ -118,7 +118,9 @@ export default function MashupEngine() {
 
   const removeSlot = (slot: Slot) => {
     const removed = ready.findIndex((r) => r.id === slot.id);
-    if (removed >= 0) setPins((prev) => prev.filter((p) => p.track !== removed).map((p) => (p.track > removed ? { ...p, track: p.track - 1 } : p)));
+    // Pins index the bed's sections, so removing the bed invalidates all of them.
+    if (removed >= 0 && planRoles?.[removed] === "harmonic_bed") setPins([]);
+    else if (removed >= 0) setPins((prev) => prev.filter((p) => p.track !== removed).map((p) => (p.track > removed ? { ...p, track: p.track - 1 } : p)));
     setSlots((prev) => {
       const next = prev.filter((s) => s.id !== slot.id);
       while (next.length < 2) next.push(newSlot());
