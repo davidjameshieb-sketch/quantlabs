@@ -50,15 +50,16 @@ export function assignRoles(tracks: PlanTrack[]): Role[] {
   }
   const free = () => tracks.filter((t) => roles[t.index] == null);
   const isContributor = (r: Role | null) => r != null && (CONTRIBUTOR_ROLES as readonly string[]).includes(r);
-  const pick = (core: Role, score: (t: PlanTrack) => number, required = false) => {
+  // Overrides can use up every free track; then bed/lead take the best contributor-role track.
+  // Only the bed is mandatory: without a lead vocal the mix renders instrumental.
+  const pick = (core: Role, score: (t: PlanTrack) => number, steal = false, required = false) => {
     if (roles.includes(core)) return;
-    // Overrides can use up every free track; then a required core role takes the best contributor.
-    const pool = free().length ? free() : required ? tracks.filter((t) => isContributor(roles[t.index])) : [];
+    const pool = free().length ? free() : steal ? tracks.filter((t) => isContributor(roles[t.index])) : [];
     const c = pool.sort((a, b) => score(b) - score(a))[0];
     if (c) roles[c.index] = core;
     else if (required) throw new Error(`No track available for ${core}; change one override`);
   };
-  pick("harmonic_bed", (t) => (d(t.analysis).harmonic_ratio ?? 0.5) * (t.analysis.key_confidence ?? 0.5) + 0.1 * (t.analysis.bpm_confidence ?? 0.5), true);
+  pick("harmonic_bed", (t) => (d(t.analysis).harmonic_ratio ?? 0.5) * (t.analysis.key_confidence ?? 0.5) + 0.1 * (t.analysis.bpm_confidence ?? 0.5), true, true);
   pick("lead_vocal", (t) => (d(t.analysis).vocal_ratio ?? 0.3) * (0.5 + recognizability(t.profile.chart_peak)), true);
   if (tracks.length >= 3) pick("drum_foundation", (t) => (d(t.analysis).percussive_ratio ?? 0.3) * (t.analysis.bpm_confidence ?? 0.5));
   for (const t of free()) {
@@ -140,8 +141,14 @@ export function buildPlan(tracks: PlanTrack[], pins: Pin[] = []): RenderPlan {
     occ.set(`${ti}:${s.label}`, (occ.get(`${ti}:${s.label}`) ?? 0) + 1);
     if (!src) return;
     // Source time plays back at stretch_ratio, so the section lasts (end - start) / rate on the home timeline.
-    const end = Math.min(s.end, s.start + (src.end - src.start) / specTracks[ti].stretch_ratio);
-    schedule.push({ track: ti, stems, start_s: s.start, end_s: round(end, 3), source_start_s: src.start, fade_s: 0.04 });
+    // If that is shorter than the bed section, loop the source section rather than spill into the next one.
+    const len = (src.end - src.start) / specTracks[ti].stretch_ratio;
+    if (len < 0.5) return;
+    for (let t = s.start, n = 0; t < s.end - 0.05 && n < 32; n++) {
+      const end = Math.min(s.end, t + len);
+      schedule.push({ track: ti, stems, start_s: round(t, 3), end_s: round(end, 3), source_start_s: src.start, fade_s: 0.04 });
+      t = end;
+    }
     if (!active[si].includes(ti)) active[si].push(ti);
   };
   const pinned = new Set(pins.map((p) => `${p.track}:${p.section}`));
