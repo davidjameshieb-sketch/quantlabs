@@ -69,12 +69,13 @@ export default function MashupEngine() {
       const res = await uploadAndAnalyze(file, slot.song?.id, (stage) => patch(slot.id, { status: stage }));
       patch(slot.id, { status: "ready", fingerprint: res.fingerprint, storagePath: res.storage_path, analysis: res.analysis, cached: res.cached });
     } catch (e) {
-      patch(slot.id, { status: "error", error: e instanceof Error ? e.message : String(e) });
+      patch(slot.id, { status: "error", file: undefined, error: e instanceof Error ? e.message : String(e) });
     }
   };
 
   // Tracks that can be scored (metadata or analysis) vs. rendered (uploaded + analyzed).
-  const scoreRefs = useMemo(() => slots.filter((s) => s.song || s.fingerprint).map((s) => ({ song_id: s.song?.id, fingerprint: s.fingerprint, role: s.role })), [slots]);
+  const scoreSlots = useMemo(() => slots.filter((s) => s.song || s.fingerprint), [slots]);
+  const scoreRefs = useMemo(() => scoreSlots.map((s) => ({ song_id: s.song?.id, fingerprint: s.fingerprint, role: s.role })), [scoreSlots]);
   const ready = useMemo(() => slots.filter((s) => s.status === "ready" && s.fingerprint && s.storagePath), [slots]);
   const trackRefs: TrackRef[] = useMemo(() => ready.map((s) => ({ fingerprint: s.fingerprint as string, storage_path: s.storagePath as string, song_id: s.song?.id, role: s.role })), [ready]);
 
@@ -115,6 +116,15 @@ export default function MashupEngine() {
     toast({ title: "Link copied", description: "The link expires within an hour." });
   };
 
+  const removeSlot = (slot: Slot) => {
+    const removed = ready.findIndex((r) => r.id === slot.id);
+    if (removed >= 0) setPins((prev) => prev.filter((p) => p.track !== removed).map((p) => (p.track > removed ? { ...p, track: p.track - 1 } : p)));
+    setSlots((prev) => {
+      const next = prev.filter((s) => s.id !== slot.id);
+      while (next.length < 2) next.push(newSlot());
+      return next;
+    });
+  };
   const togglePin = (p: Pin) => setPins((prev) => (prev.some((x) => x.track === p.track && x.section === p.section) ? prev.filter((x) => !(x.track === p.track && x.section === p.section)) : [...prev, p]));
   const busy = slots.some((s) => s.status === "hashing" || s.status === "uploading" || s.status === "analyzing");
   const planRoles = plan.data?.plan.roles;
@@ -168,8 +178,8 @@ export default function MashupEngine() {
                           {ROLES.map((r) => <SelectItem key={r} value={r}>{ROLE_LABEL[r]}</SelectItem>)}
                         </SelectContent>
                       </Select>
-                      <Button size="icon" variant="ghost" className="h-8 w-8" aria-label="Remove track" disabled={slots.length <= 2}
-                        onClick={() => setSlots((prev) => prev.filter((s) => s.id !== slot.id))}><X className="h-4 w-4" /></Button>
+                      <Button size="icon" variant="ghost" className="h-8 w-8" aria-label="Remove track"
+                        onClick={() => removeSlot(slot)}><X className="h-4 w-4" /></Button>
                     </div>
                     {slot.file ? <WaveformPreview file={slot.file} /> : (
                       <Label className={cn("flex cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed p-3 text-sm text-muted-foreground", !rights && "cursor-not-allowed opacity-50")}>
@@ -226,7 +236,7 @@ export default function MashupEngine() {
                     <p>{validation.data.message}</p>
                     {validation.data.alternatives.slice(0, 4).map((a) => (
                       <button key={`${a.replaces_index}-${a.song.id}`} type="button" className="block w-full rounded border p-1.5 text-left hover:bg-muted"
-                        onClick={() => setSlots((prev) => prev.map((s, i) => (i === a.replaces_index ? newSlot(a.song) : s)))}>
+                        onClick={() => { const target = scoreSlots[a.replaces_index]?.id; setSlots((prev) => prev.map((s) => (s.id === target ? newSlot(a.song) : s))); }}>
                         Swap in <strong>{a.song.title}</strong>, {a.song.artist} ({a.why})
                       </button>
                     ))}
